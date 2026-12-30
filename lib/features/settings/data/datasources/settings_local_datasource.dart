@@ -154,7 +154,7 @@ class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
       }
 
       final model = UserSettingsModel.fromEntity(simulated);
-      return saveSettings(model);
+      return await saveSettings(model);
     } catch (error) {
       throw LocalDatabaseException(
         message: 'Failed to recalculate streak from SQLite tasks.',

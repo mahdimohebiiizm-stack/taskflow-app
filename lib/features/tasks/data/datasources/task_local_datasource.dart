@@ -117,7 +117,7 @@ class TaskLocalDataSourceImpl implements TaskLocalDataSource {
             '${TaskModel.colCreatedAt} DESC',
       );
 
-      return _hydrateTaskModels(taskRows);
+      return await _hydrateTaskModels(taskRows);
     } on AppException {
       rethrow;
     } catch (error) {
