@@ -1017,8 +1017,8 @@ class _WeeklyBarChartPainter extends CustomPainter {
 
     final gridPaint = Paint()
       ..color = isDark
-          ? Colors.white.withOpacity(0.06)
-          : Colors.black.withOpacity(0.04)
+          ? Colors.white.withValues(alpha: 0.06)
+          : Colors.black.withValues(alpha: 0.04)
       ..strokeWidth = 1.0;
 
     for (var i = 1; i <= 3; i++) {
@@ -1046,8 +1046,8 @@ class _WeeklyBarChartPainter extends CustomPainter {
 
       final trackPaint = Paint()
         ..color = isDark
-            ? Colors.white.withOpacity(0.04)
-            : Colors.black.withOpacity(0.03);
+            ? Colors.white.withValues(alpha: 0.04)
+            : Colors.black.withValues(alpha: 0.03);
       final trackRect = RRect.fromRectAndRadius(
         Rect.fromLTWH(left, 0, barWidth, size.height),
         const Radius.circular(8),
@@ -1063,7 +1063,7 @@ class _WeeklyBarChartPainter extends CustomPainter {
                 ]
               : [
                   const Color(0xFF2563EB),
-                  const Color(0xFF1D4ED8).withOpacity(0.6),
+                  const Color(0xFF1D4ED8).withValues(alpha: 0.6),
                 ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -1119,7 +1119,7 @@ class _RialFinancialFlowsCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFF00E5FF).withOpacity(0.15),
+                color: const Color(0xFF00E5FF).withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(
@@ -1229,8 +1229,8 @@ class _RialFinancialFlowsCard extends StatelessWidget {
           width: double.infinity,
           decoration: BoxDecoration(
             color: isDark
-                ? Colors.white.withOpacity(0.07)
-                : Colors.black.withOpacity(0.06),
+                ? Colors.white.withValues(alpha: 0.07)
+                : Colors.black.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(999),
           ),
           child: Align(

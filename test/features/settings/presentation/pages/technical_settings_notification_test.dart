@@ -72,6 +72,7 @@ void main() {
   group('Phase 8 — Background Notification Test in Technical Settings', () {
     testWidgets('renders Test Background Notification card and triggers 5s schedule', (tester) async {
       final mockNotificationService = MockNotificationService();
+      when(() => mockNotificationService.dispose()).thenAnswer((_) async {});
       when(
         () => mockNotificationService.scheduleTestNotification(
           seconds: any(named: 'seconds'),
@@ -92,8 +93,14 @@ void main() {
       expect(find.text('۵ ثانیه'), findsOneWidget);
 
       // Tap the background notification test button
-      await tester.ensureVisible(find.byKey(const Key('settings_test_notification_button')));
-      await tester.tap(find.byKey(const Key('settings_test_notification_button')));
+      final testButtonFinder = find.byKey(const Key('settings_test_notification_button'));
+      await tester.scrollUntilVisible(
+        testButtonFinder,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(testButtonFinder);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 

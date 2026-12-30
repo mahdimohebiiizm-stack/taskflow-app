@@ -279,7 +279,6 @@ class AppTheme {
       scaffoldBackgroundColor: AppColors.backgroundZen,
       canvasColor: AppColors.backgroundZen,
       cardColor: AppColors.surfaceZen,
-      dialogBackgroundColor: AppColors.surfaceZen,
       shadowColor: const Color(0x1A4A4036),
       cardTheme: CardThemeData(
         color: AppColors.surfaceZen,

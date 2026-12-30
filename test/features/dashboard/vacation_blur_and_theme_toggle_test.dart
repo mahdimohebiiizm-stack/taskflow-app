@@ -167,12 +167,6 @@ void main() {
           ),
         );
         await tester.pump(const Duration(milliseconds: 300));
-        // ignore: avoid_print
-        print('SETTINGS THEME MODE: ${settingsBloc.state.settings.themeMode}');
-        // ignore: avoid_print
-        print('SIGNATURE PROGRESS BAR FOUND: ${find.byKey(const Key('signature_segmented_progress_bar')).evaluate().length}');
-        // ignore: avoid_print
-        print('DAILY OVERALL CARD FOUND: ${find.byKey(const Key('daily_overall_status_card')).evaluate().length}');
 
         // Vacation mode overlay must NOT be visible
         expect(find.byKey(const Key('vacation_mode_blur_overlay')), findsNothing);

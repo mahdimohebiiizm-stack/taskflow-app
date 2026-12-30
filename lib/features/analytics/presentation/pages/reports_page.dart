@@ -800,7 +800,7 @@ class _ReportsPageState extends State<ReportsPage>
                     BoxShadow(
                       color: isZen
                           ? const Color(0x1A4A4036)
-                          : Colors.black.withOpacity(0.04),
+                          : Colors.black.withValues(alpha: 0.04),
                       blurRadius: 16,
                       offset: const Offset(0, 6),
                     ),
@@ -880,10 +880,10 @@ class _MonthlyHabitCalendar extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
                 decoration: BoxDecoration(
                   color: isDark
-                      ? const Color(0xFF141824).withOpacity(0.95)
+                      ? const Color(0xFF141824).withValues(alpha: 0.95)
                       : (effectiveZen
-                          ? AppColors.surfaceZen.withOpacity(0.96)
-                          : Colors.white.withOpacity(0.96)),
+                          ? AppColors.surfaceZen.withValues(alpha: 0.96)
+                          : Colors.white.withValues(alpha: 0.96)),
                   borderRadius:
                       const BorderRadius.vertical(top: Radius.circular(24)),
                 ),
@@ -896,7 +896,7 @@ class _MonthlyHabitCalendar extends StatelessWidget {
                         width: 42,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: secondaryTextColor.withOpacity(0.4),
+                          color: secondaryTextColor.withValues(alpha: 0.4),
                           borderRadius: BorderRadius.circular(999),
                         ),
                       ),
@@ -910,7 +910,7 @@ class _MonthlyHabitCalendar extends StatelessWidget {
                             color: (penalizedAndUnfinished.isNotEmpty
                                     ? const Color(0xFFEF4444)
                                     : const Color(0xFF10B981))
-                                .withOpacity(0.16),
+                                .withValues(alpha: 0.16),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Icon(
@@ -1127,9 +1127,9 @@ class _MonthlyHabitCalendar extends StatelessWidget {
                         );
                       }),
                     ] else if (completedDayTasks.isNotEmpty) ...[
-                      Text(
+                      const Text(
                         'تسک‌های تکمیل‌شده این روز:',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Vazirmatn',
                           fontSize: 12.5,
                           fontWeight: FontWeight.bold,
@@ -1145,7 +1145,7 @@ class _MonthlyHabitCalendar extends StatelessWidget {
                             vertical: 10,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF10B981).withOpacity(0.10),
+                            color: const Color(0xFF10B981).withValues(alpha: 0.10),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -1177,8 +1177,8 @@ class _MonthlyHabitCalendar extends StatelessWidget {
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: isDark
-                              ? Colors.white.withOpacity(0.04)
-                              : Colors.black.withOpacity(0.03),
+                              ? Colors.white.withValues(alpha: 0.04)
+                              : Colors.black.withValues(alpha: 0.03),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -1218,7 +1218,7 @@ class _MonthlyHabitCalendar extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFF10B981).withOpacity(0.15),
+                color: const Color(0xFF10B981).withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(
@@ -1323,12 +1323,12 @@ class _MonthlyHabitCalendar extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: markerColor != null
-                      ? markerColor.withOpacity(0.18)
+                      ? markerColor.withValues(alpha: 0.18)
                       : (isToday
-                          ? AppColors.primaryBlue.withOpacity(0.18)
+                          ? AppColors.primaryBlue.withValues(alpha: 0.18)
                           : (isDark
-                              ? Colors.white.withOpacity(0.03)
-                              : Colors.black.withOpacity(0.02))),
+                              ? Colors.white.withValues(alpha: 0.03)
+                              : Colors.black.withValues(alpha: 0.02))),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Column(
@@ -1624,7 +1624,7 @@ class _TopHabitsTrackerCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFFF59E0B).withOpacity(0.16),
+                color: const Color(0xFFF59E0B).withValues(alpha: 0.16),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(
@@ -1681,8 +1681,8 @@ class _TopHabitsTrackerCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
             color: isDark
-                ? const Color(0xFF10B981).withOpacity(0.10)
-                : const Color(0xFF10B981).withOpacity(0.08),
+                ? const Color(0xFF10B981).withValues(alpha: 0.10)
+                : const Color(0xFF10B981).withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Row(
@@ -1751,7 +1751,7 @@ class _TopHabitsTrackerCard extends StatelessWidget {
                       height: 24,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: habit.accentColor.withOpacity(0.16),
+                        color: habit.accentColor.withValues(alpha: 0.16),
                         borderRadius: BorderRadius.circular(7),
                       ),
                       child: Text(
@@ -1804,8 +1804,8 @@ class _TopHabitsTrackerCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: isDark
-                            ? Colors.white.withOpacity(0.05)
-                            : Colors.black.withOpacity(0.04),
+                            ? Colors.white.withValues(alpha: 0.05)
+                            : Colors.black.withValues(alpha: 0.04),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
@@ -1863,8 +1863,8 @@ class _TopHabitsTrackerCard extends StatelessWidget {
                       width: double.infinity,
                       decoration: BoxDecoration(
                         color: isDark
-                            ? Colors.white.withOpacity(0.07)
-                            : Colors.black.withOpacity(0.06),
+                            ? Colors.white.withValues(alpha: 0.07)
+                            : Colors.black.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Align(
@@ -1988,7 +1988,7 @@ class _GitHubActivityHeatmapCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFF10B981).withOpacity(0.16),
+                color: const Color(0xFF10B981).withValues(alpha: 0.16),
                 borderRadius: BorderRadius.circular(11),
               ),
               child: const Icon(
@@ -2026,7 +2026,7 @@ class _GitHubActivityHeatmapCard extends StatelessWidget {
               key: const Key('heatmap_active_days_badge'),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: const Color(0xFF30D158).withOpacity(0.16),
+                color: const Color(0xFF30D158).withValues(alpha: 0.16),
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Text(

@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
 /// ویجت نمایش وضعیت خالی در چیدمان اختصاصی (Signature Layout)
 class SignatureEmptyState extends StatelessWidget {

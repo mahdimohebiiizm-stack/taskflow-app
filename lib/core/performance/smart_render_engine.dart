@@ -104,15 +104,15 @@ class SmartRenderEngine {
       isDark: isDark,
       glassColor: glassColor ??
           (isDark
-              ? const Color(0xFF161E2E).withOpacity(0.72)
-              : Colors.white.withOpacity(0.88)),
+              ? const Color(0xFF161E2E).withValues(alpha: 0.72)
+              : Colors.white.withValues(alpha: 0.88)),
       itemCount: itemCount,
       forceLite: degrade,
     );
     final effectiveBorder = borderColor ??
         (isDark
-            ? Colors.white.withOpacity(degrade ? 0.12 : 0.08)
-            : Colors.black.withOpacity(0.06));
+            ? Colors.white.withValues(alpha: degrade ? 0.12 : 0.08)
+            : Colors.black.withValues(alpha: 0.06));
     final effectiveShadows = filterShadows(
       boxShadows ?? const <BoxShadow>[],
       itemCount: itemCount,

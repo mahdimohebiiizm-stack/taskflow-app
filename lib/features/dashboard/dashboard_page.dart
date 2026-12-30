@@ -3610,7 +3610,7 @@ class _SpotlightSearchBar extends StatelessWidget {
     final textColor = isDark ? AppColors.textDark : AppColors.textLight;
     final glassFill = isDark
         ? const Color(0xFF1C1C1E)
-        : Colors.white.withOpacity(0.95);
+        : Colors.white.withValues(alpha: 0.95);
 
     return ClipRRect(
       key: const Key('dashboard_spotlight_search_container'),
@@ -3649,7 +3649,7 @@ class _SpotlightSearchBar extends StatelessWidget {
                     hintStyle: TextStyle(
                       fontFamily: 'Vazirmatn',
                       fontSize: 11,
-                      color: AppColors.textSecondary.withOpacity(0.75),
+                      color: AppColors.textSecondary.withValues(alpha: 0.75),
                     ),
                   ),
                 ),
@@ -4838,9 +4838,9 @@ class _ProminentFocusCtaButton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Row(
+                const Row(
                   mainAxisSize: MainAxisSize.min,
-                  children: const [
+                  children: [
                     Icon(
                       CupertinoIcons.timer,
                       size: 20,
@@ -5079,7 +5079,7 @@ class _DailyOverallStatusCard extends StatelessWidget {
               ? const []
               : [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.04),
+                    color: Colors.black.withValues(alpha: 0.04),
                     blurRadius: 24,
                     offset: const Offset(0, 8),
                   ),
@@ -5670,7 +5670,7 @@ class _TimeBlockedTaskTileState extends State<_TimeBlockedTaskTile>
                             boxShadow: isCompleted
                                 ? [
                                     BoxShadow(
-                                      color: palette.ok.withOpacity(0.22),
+                                      color: palette.ok.withValues(alpha: 0.22),
                                       spreadRadius: 2,
                                     ),
                                   ]
@@ -5840,7 +5840,7 @@ class _TimeBlockedTaskTileState extends State<_TimeBlockedTaskTile>
                                               ),
                                               decoration: BoxDecoration(
                                                 color: palette.ok
-                                                    .withOpacity(0.14),
+                                                    .withValues(alpha: 0.14),
                                                 borderRadius:
                                                     BorderRadius.circular(10),
                                               ),
@@ -5964,7 +5964,7 @@ class _TimeBlockedTaskTileState extends State<_TimeBlockedTaskTile>
                                             ),
                                             decoration: BoxDecoration(
                                               color:
-                                                  palette.hot.withOpacity(0.18),
+                                                  palette.hot.withValues(alpha: 0.18),
                                               borderRadius:
                                                   BorderRadius.circular(8),
                                             ),
@@ -6392,7 +6392,7 @@ class _TimeBlockedTaskTileState extends State<_TimeBlockedTaskTile>
                         onPressed: (_) =>
                             widget.onStartPomodoroFocus!(widget.task),
                         backgroundColor:
-                            const Color(0xFFF59E0B).withOpacity(0.18),
+                            const Color(0xFFF59E0B).withValues(alpha: 0.18),
                         foregroundColor: const Color(0xFFFBBF24),
                         borderRadius: const BorderRadius.horizontal(
                           left: Radius.circular(14),
@@ -6426,7 +6426,7 @@ class _TimeBlockedTaskTileState extends State<_TimeBlockedTaskTile>
                     CustomSlidableAction(
                       key: Key('add_nested_subtask_${widget.task.id}'),
                       onPressed: (_) => widget.onAddNestedSubTask(widget.task),
-                      backgroundColor: AppColors.primaryBlue.withOpacity(0.18),
+                      backgroundColor: AppColors.primaryBlue.withValues(alpha: 0.18),
                       foregroundColor: AppColors.primaryBlueGlow,
                       borderRadius: const BorderRadius.horizontal(
                         right: Radius.circular(14),
@@ -6467,7 +6467,7 @@ class _TimeBlockedTaskTileState extends State<_TimeBlockedTaskTile>
                     CustomSlidableAction(
                       key: Key('edit_task_action_${widget.task.id}'),
                       onPressed: (_) => widget.onEdit(),
-                      backgroundColor: const Color(0xFF6366F1).withOpacity(0.18),
+                      backgroundColor: const Color(0xFF6366F1).withValues(alpha: 0.18),
                       foregroundColor: const Color(0xFF818CF8),
                       borderRadius: const BorderRadius.horizontal(
                         left: Radius.circular(14),
@@ -6501,7 +6501,7 @@ class _TimeBlockedTaskTileState extends State<_TimeBlockedTaskTile>
                     CustomSlidableAction(
                       key: Key('delete_task_action_${widget.task.id}'),
                       onPressed: (_) => widget.onDelete(),
-                      backgroundColor: const Color(0xFFEF4444).withOpacity(0.18),
+                      backgroundColor: const Color(0xFFEF4444).withValues(alpha: 0.18),
                       foregroundColor: const Color(0xFFF87171),
                       borderRadius: const BorderRadius.horizontal(
                         right: Radius.circular(14),

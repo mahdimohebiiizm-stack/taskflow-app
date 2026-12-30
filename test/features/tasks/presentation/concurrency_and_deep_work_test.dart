@@ -6,6 +6,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:task_flow/core/concurrency/concurrent_dashboard_loader.dart';
 import 'package:task_flow/core/di/injection_container.dart';
 import 'package:task_flow/core/services/sound_and_haptic_service.dart';
+import 'package:task_flow/core/theme/app_theme_mode.dart';
 import 'package:task_flow/features/analytics/data/datasources/analytics_local_datasource.dart';
 import 'package:task_flow/features/analytics/presentation/bloc/analytics_bloc.dart';
 import 'package:task_flow/features/analytics/presentation/bloc/analytics_event.dart';
@@ -324,8 +325,9 @@ void main() {
                 },
               ),
               BlocProvider<SettingsBloc>(
-                create: (_) =>
-                    sl<SettingsBloc>()..add(const SettingsLoadRequested()),
+                create: (_) => sl<SettingsBloc>()
+                  ..add(const SettingsLoadRequested())
+                  ..add(const SettingsThemeModeChanged(AppThemeMode.dark)),
               ),
               BlocProvider<AnalyticsBloc>(
                 create: (_) {
@@ -421,8 +423,9 @@ void main() {
                 },
               ),
               BlocProvider<SettingsBloc>(
-                create: (_) =>
-                    sl<SettingsBloc>()..add(const SettingsLoadRequested()),
+                create: (_) => sl<SettingsBloc>()
+                  ..add(const SettingsLoadRequested())
+                  ..add(const SettingsThemeModeChanged(AppThemeMode.dark)),
               ),
               BlocProvider<AnalyticsBloc>(
                 create: (_) =>
@@ -529,8 +532,9 @@ void main() {
                 },
               ),
               BlocProvider<SettingsBloc>(
-                create: (_) =>
-                    sl<SettingsBloc>()..add(const SettingsLoadRequested()),
+                create: (_) => sl<SettingsBloc>()
+                  ..add(const SettingsLoadRequested())
+                  ..add(const SettingsThemeModeChanged(AppThemeMode.dark)),
               ),
               BlocProvider<AnalyticsBloc>(
                 create: (_) =>
@@ -711,8 +715,9 @@ void main() {
                 },
               ),
               BlocProvider<SettingsBloc>(
-                create: (_) =>
-                    sl<SettingsBloc>()..add(const SettingsLoadRequested()),
+                create: (_) => sl<SettingsBloc>()
+                  ..add(const SettingsLoadRequested())
+                  ..add(const SettingsThemeModeChanged(AppThemeMode.dark)),
               ),
               BlocProvider<AnalyticsBloc>(
                 create: (_) =>
@@ -732,7 +737,8 @@ void main() {
             ),
           ),
         );
-        await tester.pump(const Duration(seconds: 1));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
 
         // Axis 1: Header & Status Chips
         expect(

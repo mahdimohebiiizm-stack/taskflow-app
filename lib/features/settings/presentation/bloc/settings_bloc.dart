@@ -18,6 +18,10 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
   final NotificationRepository? notificationRepository;
   final Uuid _uuid;
 
+  static EventTransformer<E> _sequential<E>() {
+    return (events, mapper) => events.asyncExpand(mapper);
+  }
+
   SettingsBloc({
     required this.getSettingsUseCase,
     required this.updateSettingsUseCase,
@@ -25,21 +29,34 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     Uuid uuid = const Uuid(),
   })  : _uuid = uuid,
         super(const SettingsState()) {
-    on<SettingsLoadRequested>(_onSettingsLoadRequested);
-    on<SettingsDefaultCurrencyChanged>(_onSettingsDefaultCurrencyChanged);
-    on<SettingsThemeModeToggled>(_onSettingsThemeModeToggled);
-    on<SettingsThemeModeChanged>(_onSettingsThemeModeChanged);
-    on<SettingsUserNameUpdated>(_onSettingsUserNameUpdated);
-    on<SettingsVacationModeToggled>(_onSettingsVacationModeToggled);
-    on<SettingsProfileUpdated>(_onSettingsProfileUpdated);
-    on<SettingsDailyStreakSucceeded>(_onSettingsDailyStreakSucceeded);
-    on<SettingsDailyStreakFailed>(_onSettingsDailyStreakFailed);
-    on<SettingsXpAwarded>(_onSettingsXpAwarded);
-    on<SettingsGoldenAuraToggled>(_onSettingsGoldenAuraToggled);
-    on<SettingsAccentColorChanged>(_onSettingsAccentColorChanged);
-    on<SettingsOnboardingCompleted>(_onSettingsOnboardingCompleted);
-    on<SettingsStreakFreezesUpdated>(_onSettingsStreakFreezesUpdated);
-    on<SettingsUpdated>(_onSettingsUpdated);
+    on<SettingsEvent>(
+      (event, emit) => switch (event) {
+        SettingsLoadRequested() => _onSettingsLoadRequested(event, emit),
+        SettingsDefaultCurrencyChanged() =>
+          _onSettingsDefaultCurrencyChanged(event, emit),
+        SettingsThemeModeToggled() => _onSettingsThemeModeToggled(event, emit),
+        SettingsThemeModeChanged() => _onSettingsThemeModeChanged(event, emit),
+        SettingsUserNameUpdated() => _onSettingsUserNameUpdated(event, emit),
+        SettingsVacationModeToggled() =>
+          _onSettingsVacationModeToggled(event, emit),
+        SettingsProfileUpdated() => _onSettingsProfileUpdated(event, emit),
+        SettingsDailyStreakSucceeded() =>
+          _onSettingsDailyStreakSucceeded(event, emit),
+        SettingsDailyStreakFailed() =>
+          _onSettingsDailyStreakFailed(event, emit),
+        SettingsXpAwarded() => _onSettingsXpAwarded(event, emit),
+        SettingsGoldenAuraToggled() =>
+          _onSettingsGoldenAuraToggled(event, emit),
+        SettingsAccentColorChanged() =>
+          _onSettingsAccentColorChanged(event, emit),
+        SettingsOnboardingCompleted() =>
+          _onSettingsOnboardingCompleted(event, emit),
+        SettingsStreakFreezesUpdated() =>
+          _onSettingsStreakFreezesUpdated(event, emit),
+        SettingsUpdated() => _onSettingsUpdated(event, emit),
+      },
+      transformer: _sequential(),
+    );
   }
 
   Future<void> _onSettingsLoadRequested(

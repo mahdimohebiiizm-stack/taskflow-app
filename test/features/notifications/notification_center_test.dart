@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:task_flow/core/di/injection_container.dart';
 import 'package:task_flow/core/result/result.dart';
+import 'package:task_flow/core/theme/app_theme_mode.dart';
 import 'package:task_flow/features/dashboard/dashboard_page.dart';
 import 'package:task_flow/features/gamification/presentation/bloc/gamification_bloc.dart';
 import 'package:task_flow/features/gamification/presentation/bloc/gamification_event.dart';
@@ -198,7 +199,9 @@ void main() {
       );
 
       final taskBloc = sl<TaskBloc>()..add(const TasksLoadRequested());
-      final settingsBloc = sl<SettingsBloc>()..add(const SettingsLoadRequested());
+      final settingsBloc = sl<SettingsBloc>()
+        ..add(const SettingsLoadRequested())
+        ..add(const SettingsThemeModeChanged(AppThemeMode.dark));
       final notifBloc = sl<NotificationBloc>()..add(const NotificationsLoadRequested());
 
       await tester.pumpWidget(

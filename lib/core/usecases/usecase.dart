@@ -4,8 +4,8 @@ import 'package:task_flow/core/result/result.dart';
 
 /// Base contract for all Domain UseCases.
 /// Enforces a uniform input/output boundary returning a [Result] instead of throwing exceptions.
-abstract interface class UseCase<Type, Params> {
-  Future<Result<Type, Failure>> call(Params params);
+abstract interface class UseCase<T, Params> {
+  Future<Result<T, Failure>> call(Params params);
 }
 
 /// Parameter placeholder for UseCases that do not require input arguments.
