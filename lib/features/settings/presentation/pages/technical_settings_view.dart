@@ -968,49 +968,58 @@ class _TechnicalSettingsViewState extends ConsumerState<TechnicalSettingsView> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(9),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF0A84FF)
-                                      .withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: const Icon(
-                                  CupertinoIcons.bell_fill,
-                                  color: Color(0xFF0A84FF),
-                                  size: 20,
-                                ),
-                              ),
-                              const SizedBox(width: 14),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'تست نوتیفیکیشن پسزمینه',
-                                    key: const Key(
-                                        'settings_test_notification_title'),
-                                    style: TextStyle(
-                                      color: textColor,
-                                      fontSize: 14.5,
-                                      fontWeight: FontWeight.w600,
-                                      fontFamily: 'Vazirmatn',
-                                    ),
+                          Expanded(
+                            child: Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(9),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFF0A84FF)
+                                        .withValues(alpha: 0.15),
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
-                                  const SizedBox(height: 3),
-                                  Text(
-                                    'ارسال نوتیفیکیشن دقیقاً ۵ ثانیه پس از لمس دکمه',
-                                    style: TextStyle(
-                                      color: secondaryTextColor,
-                                      fontSize: 12,
-                                      fontFamily: 'Vazirmatn',
-                                    ),
+                                  child: const Icon(
+                                    CupertinoIcons.bell_fill,
+                                    color: Color(0xFF0A84FF),
+                                    size: 20,
                                   ),
-                                ],
-                              ),
-                            ],
+                                ),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'تست نوتیفیکیشن پسزمینه',
+                                        key: const Key(
+                                            'settings_test_notification_title'),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          color: textColor,
+                                          fontSize: 14.5,
+                                          fontWeight: FontWeight.w600,
+                                          fontFamily: 'Vazirmatn',
+                                        ),
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        'ارسال نوتیفیکیشن دقیقاً ۵ ثانیه پس از لمس دکمه',
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          color: secondaryTextColor,
+                                          fontSize: 12,
+                                          fontFamily: 'Vazirmatn',
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
+                          const SizedBox(width: 10),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 10,

@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="#-live-ui-showcase"><b>📱 Live UI Showcase</b></a> •
   <a href="#-english-documentation"><b>🇬🇧 English Documentation</b></a> •
   <a href="#-مستندات-جامع-معماری-فارسی"><b>🇮🇷 مستندات جامع معماری (فارسی)</b></a>
 </p>
@@ -27,6 +28,37 @@
 </div>
 
 > **TaskFlow (`زندگی‌ساز`)** is an open-source, offline-first mobile productivity, Pomodoro focus, habit-tracking, and integer-precision financial ledger application built with **Flutter**, **Clean Architecture**, **BLoC**, **GetIt DI**, and **SQLCipher AES-256** encrypted persistence backed by **Android KeyStore / iOS Keychain**.
+
+---
+
+## 📱 Live UI Showcase
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/01-dashboard-timeline.png" width="210" alt="RTL Dashboard & Time-Blocking Timeline" /><br />
+      <sub><b>1. RTL Time-Blocking</b><br />Signature Dark Timeline, Streak & Segmented Progress</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/02-task-board.png" width="210" alt="Task Board & Status Filtering" /><br />
+      <sub><b>2. Task Board & Filters</b><br />Status Chips, Priority Badges & Subtask Checklists</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/03-pomodoro-focus.png" width="210" alt="Pomodoro Deep Work Focus Sheet" /><br />
+      <sub><b>3. Pomodoro Deep Work</b><br />Active Focus Countdown & Frosted Glass Sheet</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/04-financial-analytics.png" width="210" alt="Rial Financial Ledger & Analytics" /><br />
+      <sub><b>4. Financial Analytics</b><br />Integer-Precision Rial Budget & 7-Day Expense Chart</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/05-settings-vault.png" width="210" alt="Settings, Light Theme & Offline SQLite Vault" /><br />
+      <sub><b>5. Offline Vault & Light UI</b><br />60 FPS Smart Render, Cloud Backup & SQLite Status</sub>
+    </td>
+  </tr>
+</table>
+</div>
 
 ---
 
@@ -129,6 +161,8 @@ taskflow-app/
 ├── assets/                          # Local brand assets & audio feedback directory
 │   ├── app_logo.png                 # Application brand icon
 │   └── sounds/                      # Graceful-degradation audio feedback directory
+├── docs/
+│   └── screenshots/                 # Verified high-DPI mobile UI showcase captures (01..05.png)
 ├── ios/                             # Native iOS runner & CocoaPods configuration
 ├── lib/                             # Core Dart/Flutter source code
 │   ├── main.dart                    # App entry point, DI bootstrap & root MultiBlocProvider
@@ -216,7 +250,7 @@ jobs:
           cache: true
       - run: sudo apt-get update && sudo apt-get install -y libsqlite3-0 libsqlite3-dev
       - run: flutter pub get
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test --coverage
 ```
 
@@ -261,6 +295,41 @@ flutter run
 <div dir="rtl">
 
 ## 🇮🇷 مستندات جامع معماری (فارسی)
+
+### نمای زنده رابط کاربری (Live UI Showcase)
+
+</div>
+
+<div align="center" dir="rtl">
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/01-dashboard-timeline.png" width="210" alt="داشبورد راست‌به‌چپ و خط زمان روزانه" /><br />
+      <sub><b>۱. داشبورد و خط زمان</b><br />چیدمان اختصاصی تاریک، استمرار و پیشرفت روزانه</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/02-task-board.png" width="210" alt="تخته مدیریت تسک‌ها و فیلتر وضعیت" /><br />
+      <sub><b>۲. تخته تسک‌ها و فیلترها</b><br />فیلتر وضعیت، نشان اولویت و چک‌لیست زیرتسک‌ها</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/03-pomodoro-focus.png" width="210" alt="شیت تمرکز عمیق پومودورو" /><br />
+      <sub><b>۳. موتور تمرکز پومودورو</b><br />تایمر معکوس کار عمیق با پنل شیشه‌ای</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/04-financial-analytics.png" width="210" alt="تراز مالی ریالی و نمودار هفتگی" /><br />
+      <sub><b>۴. تراز مالی و بودجه</b><br />محاسبه دقیق ریالی و نمودار مخارج ۷ روز هفته</sub>
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/screenshots/05-settings-vault.png" width="210" alt="پوسته روشن، پشتیبان‌گیری و خزانه آفلاین SQLite" /><br />
+      <sub><b>۵. خزانه آفلاین و پوسته روشن</b><br />رندر ۶۰ فریم، پشتیبان‌گیری امن و وضعیت SQLite</sub>
+    </td>
+  </tr>
+</table>
+</div>
+
+<div dir="rtl">
+
+---
 
 ### ۱. چکیده اجرایی و شاخص‌های مهندسی تأییدشده
 
@@ -362,6 +431,8 @@ taskflow-app/
 ├── assets/                          # Local brand assets & audio feedback directory
 │   ├── app_logo.png                 # Application brand icon
 │   └── sounds/                      # Graceful-degradation audio feedback directory
+├── docs/
+│   └── screenshots/                 # Verified high-DPI mobile UI showcase captures (01..05.png)
 ├── ios/                             # Native iOS runner & CocoaPods configuration
 ├── lib/                             # Core Dart/Flutter source code
 │   ├── main.dart                    # App entry point, DI bootstrap & root MultiBlocProvider

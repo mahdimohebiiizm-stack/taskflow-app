@@ -636,29 +636,34 @@ class _FinancialAnalyticsPageState extends State<FinancialAnalyticsPage>
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      toPersianDigits(items[i].title),
-                      style: const TextStyle(
-                        fontFamily: 'Vazirmatn',
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        toPersianDigits(items[i].title),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: 'Vazirmatn',
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      items[i].subtitle,
-                      style: const TextStyle(
-                        fontFamily: 'Vazirmatn',
-                        fontSize: 12.5,
-                        color: Color(0xFF9CA3AF),
+                      const SizedBox(height: 3),
+                      Text(
+                        items[i].subtitle,
+                        style: const TextStyle(
+                          fontFamily: 'Vazirmatn',
+                          fontSize: 12.5,
+                          color: Color(0xFF9CA3AF),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
+                const SizedBox(width: 12),
                 Text(
                   _formatRialsNumberOnly(items[i].amount),
                   style: const TextStyle(
